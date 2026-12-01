@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.22.3] — 2026-12-01
+
+- Added **pearl** algorithm — Pearl (PRL); 0.5% dev fee. Normal hashrate is currently achieved on Ampere GPUs.
+
 ## [0.21.0] — 2026-11-16
 
 - Added shared NVIDIA overclock controls: clock locks and offsets, power limits, fan control, inspection, dry-run and reset.

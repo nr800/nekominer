@@ -22,6 +22,7 @@ CUDA GPU miner.
 | `vela` | Vela (VELA) | 3% |
 | `sha3_256` | RigorChain | 2% |
 | `blake2b_prox` | Proxima (PROX) | 1% |
+| `pearl` | Pearl (PRL) | 0.5% |
 
 <details>
 <summary>Deprecated algorithms</summary>
@@ -74,7 +75,7 @@ Commands are shown on one line. In HiveOS flight sheets, `%WAL%` and
 `%WORKER_NAME%` are filled in automatically; replace `<TOKEN>` and `<PASSWORD>` manually.
 
 **HiveOS:** create a **Custom Miner** flight sheet with installation URL
-`https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz`
+`https://github.com/nr800/nekominer/releases/download/v0.22.3/nekominer-hiveos-0.22.3.tar.gz`
 and pick the algorithm in *Extra config arguments*. Ready-made per-pool flight sheets are below. The os.dog package is at the bottom.
 
 ## Requirements
@@ -167,6 +168,14 @@ Dev fee: **1%**.
 
 # ninjaraider (TCP)
 ./nekominer -a blake2b_prox -o stratum+tcp://ninjaraider.com:45110 --pool-proto ninja -u <ADDRESS> --worker <WORKER>
+```
+
+## Pearl (PRL)
+
+Dev fee: **0.5%**. Normal hashrate is currently achieved on Ampere GPUs.
+
+```bash
+./nekominer-pearl-sm86 -a pearl -u <ADDRESS>.<WORKER> -o stratum+ssl://moscow.pool.peryn.ai:3443
 ```
 
 <details>
