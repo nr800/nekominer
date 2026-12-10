@@ -17,7 +17,7 @@ CUDA GPU miner.
 | `equihash192_7` | Ycash (YEC) | 2% |
 | `equihash144_5` | NULL | 2% |
 | `exfer` | Exfer (EXFER) | 10% |
-| `poscan` | Numen (NUMN) | 10% |
+| `poscan` | Numen (NUMN) | 2% |
 | `cmfd` | CMFD | 2% |
 | `vela` | Vela (VELA) | 3% |
 | `sha3_256` | RigorChain | 2% |
@@ -168,14 +168,6 @@ Dev fee: **1%**.
 
 # ninjaraider (TCP)
 ./nekominer -a blake2b_prox -o stratum+tcp://ninjaraider.com:45110 --pool-proto ninja -u <ADDRESS> --worker <WORKER>
-```
-
-## Pearl (PRL)
-
-Dev fee: **0.5%**. Normal hashrate is currently achieved on Ampere GPUs.
-
-```bash
-./nekominer-pearl-sm86 -a pearl -u <ADDRESS>.<WORKER> -o stratum+ssl://moscow.pool.peryn.ai:3443
 ```
 
 <details>
@@ -332,6 +324,14 @@ Dev fee: **0.5%**. Normal hashrate is currently achieved on Ampere GPUs.
 ```
 </details>
 
+## Pearl (PRL)
+
+Dev fee: **0.5%**. Normal hashrate is currently achieved on Ampere GPUs. CPU load has been reduced, and Ampere and Ada performance has been improved.
+
+```bash
+./nekominer-pearl-sm86 -a pearl -u <ADDRESS>.<WORKER> -o stratum+ssl://moscow.pool.peryn.ai:3443
+```
+
 ## Quantus (QTC)
 
 ```bash
@@ -482,9 +482,11 @@ Argon2id (m=64 MiB, t=2, p=1) memory-hard PoW.
 
 ## Poscan — Numen (NUMN)
 
+The miner includes a core optimized for a 405 MHz memory clock, with a small hashrate reduction. Set the memory clock with your system's overclocking tools, or pass `--lock-mclock 405`:
+
 ```bash
 # ninjaraider.com
-./nekominer -a poscan -o ssl://numen.ninjaraider.com:44961 -u <ADDRESS>.<WORKER>
+./nekominer -a poscan -o ssl://numen.ninjaraider.com:44961 -u <ADDRESS>.<WORKER> --lock-mclock 405
 ```
 
 <details>

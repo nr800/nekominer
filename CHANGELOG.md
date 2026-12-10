@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.22.9] — 2026-12-04
+
+- **pearl:** reduced CPU load and improved hashrate on Ampere and Ada.
+- **poscan:** increased hashrate and added a core for 405 MHz memory, with a small hashrate reduction.
+- Reduced **poscan** dev fee to 2%.
+
 ## [0.22.3] — 2026-12-01
 
 - Added **pearl** algorithm — Pearl (PRL); 0.5% dev fee. Normal hashrate is currently achieved on Ampere GPUs.
