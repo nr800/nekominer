@@ -1,10 +1,12 @@
 # Changelog
 
-## [0.22.9] — 2026-12-04
+## [0.23.9] — 2026-12-21
 
-- **pearl:** reduced CPU load and improved hashrate on Ampere and Ada.
-- **poscan:** increased hashrate and added a core for 405 MHz memory, with a small hashrate reduction.
-- Reduced **poscan** dev fee to 2%.
+- Added **shbeebhash** for Shbeeb Chain (SHBC).
+- **pearl:** performance optimizations.
+- **poscan:** reduced dev fee to 2%.
+- Removed **CMFD**, **Exfer**, **Vela** and **sha3_256** algorithms.
+- Reduced binary size.
 
 ## [0.22.3] — 2026-12-01
 

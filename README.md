@@ -16,13 +16,10 @@ CUDA GPU miner.
 | `btxv4` (alias `btx`) | BTX | 2%, **0% on ninjaraider** |
 | `equihash192_7` | Ycash (YEC) | 2% |
 | `equihash144_5` | NULL | 2% |
-| `exfer` | Exfer (EXFER) | 10% |
 | `poscan` | Numen (NUMN) | 2% |
-| `cmfd` | CMFD | 2% |
-| `vela` | Vela (VELA) | 3% |
-| `sha3_256` | RigorChain | 2% |
 | `blake2b_prox` | Proxima (PROX) | 1% |
 | `pearl` | Pearl (PRL) | 0.5% |
+| `shbeebhash` | Shbeeb Chain (SHBC) | 2% |
 
 <details>
 <summary>Deprecated algorithms</summary>
@@ -30,7 +27,12 @@ CUDA GPU miner.
 | Algorithm | Coin | Last supported |
 |-----------|------|----------------|
 | `blake3` | Qado (QADO) | [v0.11.41](../../releases/tag/v0.11.41) |
+| `bitweb` | Bitweb (BTE) | [v0.11.55](../../releases/tag/v0.11.55) |
 | `vecnohash` | Vecno (VE) | [v0.17.0](../../releases/tag/v0.17.0) |
+| `exfer` | Exfer (EXFER) | [v0.22.3](../../releases/tag/v0.22.3) |
+| `cmfd` | CMFD | [v0.22.3](../../releases/tag/v0.22.3) |
+| `vela` | Vela (VELA) | [v0.22.3](../../releases/tag/v0.22.3) |
+| `sha3_256` | RigorChain (ORU) | [v0.22.3](../../releases/tag/v0.22.3) |
 
 </details>
 
@@ -40,7 +42,6 @@ CUDA GPU miner.
 | Card | Algorithm | Coin | Hashrate | Core¹ | Mem² | Power |
 |------|-----------|------|----------|-------|------|-------|
 | RTX 3070 | `equihash192_7` | Ycash (YEC) | ~51.5 Sol/s | 1710 +150 | stock | ~147 W |
-| RTX 3070 | `exfer` | Exfer (EXFER) | ~973 H/s | 1710 +150 | +2000 | ~119 W |
 
 <sub>¹ Core = locked SM clock + offset (MHz): lock at 1710, add +150 — holds the clock at lower voltage (less power).</sub><br>
 <sub>² Mem = GDDR6 transfer-rate offset: `stock` = no OC (boosts to ~6801), `+2000` = memory overclock.</sub><br>
@@ -51,7 +52,6 @@ CUDA GPU miner.
 
 | Card | Algorithm | Coin | Hashrate | Core | Mem | Power |
 |------|-----------|------|----------|------|-----|-------|
-| RTX 3070 | `blake3` | Qado (QADO) | ~4.3 GH/s | — | — | — |
 | RTX 3070 | `vecnohash` | Vecno (VE) | ~44 MH/s | 1710 +150 | stock | ~138 W |
 
 <sub>blake3 from earlier builds (OC not benchmarked).</sub>
@@ -75,7 +75,7 @@ Commands are shown on one line. In HiveOS flight sheets, `%WAL%` and
 `%WORKER_NAME%` are filled in automatically; replace `<TOKEN>` and `<PASSWORD>` manually.
 
 **HiveOS:** create a **Custom Miner** flight sheet with installation URL
-`https://github.com/nr800/nekominer/releases/download/v0.22.3/nekominer-hiveos-0.22.3.tar.gz`
+`https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz`
 and pick the algorithm in *Extra config arguments*. Ready-made per-pool flight sheets are below. The os.dog package is at the bottom.
 
 ## Requirements
@@ -183,7 +183,7 @@ Dev fee: **1%**.
       "url": "stratum+ssl://ninjaraider.com:45111",
       "miner": "nekominer-hiveos",
       "template": "%WAL%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a blake2b_prox --pool-proto ninja --worker %WORKER_NAME%"
     }
   }]
@@ -209,7 +209,7 @@ Dev fee: **1%**.
       "url": "http://prox.ariabrain.com:3359",
       "miner": "nekominer-hiveos",
       "template": "%WAL%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a blake2b_prox --worker %WORKER_NAME%"
     }
   }]
@@ -235,7 +235,7 @@ Dev fee: **1%**.
       "url": "stratum+tcp://proximapool.com:3355",
       "miner": "nekominer-hiveos",
       "template": "%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a blake2b_prox -p <TOKEN>"
     }
   }]
@@ -264,7 +264,7 @@ Dev fee: **1%**.
       "url": "stratum+ssl://global.innovlab.cc:19701",
       "miner": "nekominer-hiveos",
       "template": "%WAL%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a blake2b_prox --worker %WORKER_NAME%"
     }
   }]
@@ -290,7 +290,7 @@ Dev fee: **1%**.
       "url": "stratum+ssl://pool.proximamine.com:3334",
       "miner": "nekominer-hiveos",
       "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a blake2b_prox -p <PASSWORD>"
     }
   }]
@@ -316,7 +316,7 @@ Dev fee: **1%**.
       "url": "stratum+ssl://proxi.suprnova.cc:3356",
       "miner": "nekominer-hiveos",
       "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a blake2b_prox -p <TOKEN>"
     }
   }]
@@ -330,6 +330,18 @@ Dev fee: **0.5%**. Normal hashrate is currently achieved on Ampere GPUs. CPU loa
 
 ```bash
 ./nekominer-pearl-sm86 -a pearl -u <ADDRESS>.<WORKER> -o stratum+ssl://moscow.pool.peryn.ai:3443
+```
+
+## Shbeeb Chain (SHBC)
+
+Dev fee: **2%**.
+
+```bash
+# ninjaraider.com (TCP)
+./nekominer -a shbeebhash -o stratum+tcp://ninjaraider.com:45120 -u <ADDRESS>.<WORKER>
+
+# ninjaraider.com (SSL)
+./nekominer -a shbeebhash -o stratum+ssl://ninjaraider.com:45121 -u <ADDRESS>.<WORKER>
 ```
 
 ## Quantus (QTC)
@@ -352,7 +364,7 @@ Dev fee: **0.5%**. Normal hashrate is currently achieved on Ampere GPUs. CPU loa
       "url": "ssl://qtc.kryptex.network:8049",
       "miner": "nekominer-hiveos",
       "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a quantus"
     }
   }]
@@ -380,7 +392,7 @@ Dev fee: **0.5%**. Normal hashrate is currently achieved on Ampere GPUs. CPU loa
       "url": "ssl://ninjaraider.com:44561",
       "miner": "nekominer-hiveos",
       "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a equihash192_7"
     }
   }]
@@ -413,67 +425,8 @@ Dev fee: **0.5%**. Normal hashrate is currently achieved on Ampere GPUs. CPU loa
       "url": "ssl://ninjaraider.com:44981",
       "miner": "nekominer-hiveos",
       "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a equihash144_5"
-    }
-  }]
-}
-```
-</details>
-
-## Exfer (EXFER)
-
-Argon2id (m=64 MiB, t=2, p=1) memory-hard PoW.
-
-```bash
-# ninjaraider.com
-./nekominer -a exfer -o ssl://ninjaraider.com:44913 -u <ADDRESS>.<WORKER>
-
-# luckypool.io
-./nekominer -a exfer -o ssl://exfer.luckypool.io:3336 -u <ADDRESS>.<WORKER>
-```
-
-| Pool | Connection |
-|------|------------|
-| ninjaraider.com | `ssl://ninjaraider.com:44913` or `ninjaraider.com:44912` |
-| luckypool.io | `ssl://exfer.luckypool.io:3336` or `exfer.luckypool.io:3335` |
-
-<details>
-<summary>EXFER ninjaraider nekominer</summary>
-
-```json
-{
-  "name": "EXFER ninjaraider nekominer",
-  "items": [{
-    "coin": "EXFER",
-    "miner": "custom",
-    "miner_config": {
-      "url": "ssl://ninjaraider.com:44913",
-      "miner": "nekominer-hiveos",
-      "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
-      "user_config": "-a exfer"
-    }
-  }]
-}
-```
-</details>
-
-<details>
-<summary>EXFER luckypool nekominer</summary>
-
-```json
-{
-  "name": "EXFER luckypool nekominer",
-  "items": [{
-    "coin": "EXFER",
-    "miner": "custom",
-    "miner_config": {
-      "url": "ssl://exfer.luckypool.io:3336",
-      "miner": "nekominer-hiveos",
-      "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
-      "user_config": "-a exfer"
     }
   }]
 }
@@ -502,94 +455,8 @@ The miner includes a core optimized for a 405 MHz memory clock, with a small has
       "url": "ssl://numen.ninjaraider.com:44961",
       "miner": "nekominer-hiveos",
       "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a poscan"
-    }
-  }]
-}
-```
-</details>
-
-## CMFD
-
-On first start the miner downloads the model (~6.4 GB), so the first launch takes a while
-and needs that much free disk space. `-u` takes the 64-hex payout address.
-
-```bash
-# pool.ariabrain.com
-./nekominer -a cmfd -o "cmfd+tls://159.69.194.46:29445?pin=9dfb51083f287726117f689f87bc7a878792efcca58ca8b6f6e7c05ac5d152e9" -u <ADDRESS> --worker <WORKER>
-
-# cmfd-pool.online
-./nekominer -a cmfd -o "cmfd+tls://109.199.124.187:29465?pin=ebe88f5e05f3a222208d551d05b6d39057b64ce8239ba7a708d487e15ac711be" -u <ADDRESS> --worker <WORKER>
-```
-
-<details>
-<summary>CMFD ariabrain nekominer</summary>
-
-```json
-{
-  "name": "CMFD ariabrain nekominer",
-  "items": [{
-    "coin": "CMFD",
-    "miner": "custom",
-    "miner_config": {
-      "url": "cmfd+tls://159.69.194.46:29445?pin=9dfb51083f287726117f689f87bc7a878792efcca58ca8b6f6e7c05ac5d152e9",
-      "miner": "nekominer-hiveos",
-      "template": "%WAL%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
-      "user_config": "-a cmfd --worker %WORKER_NAME%"
-    }
-  }]
-}
-```
-</details>
-
-<details>
-<summary>CMFD cmfd-pool nekominer</summary>
-
-```json
-{
-  "name": "CMFD cmfd-pool nekominer",
-  "items": [{
-    "coin": "CMFD",
-    "miner": "custom",
-    "miner_config": {
-      "url": "cmfd+tls://109.199.124.187:29465?pin=ebe88f5e05f3a222208d551d05b6d39057b64ce8239ba7a708d487e15ac711be",
-      "miner": "nekominer-hiveos",
-      "template": "%WAL%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
-      "user_config": "-a cmfd --worker %WORKER_NAME%"
-    }
-  }]
-}
-```
-</details>
-
-## Vela (VELA)
-
-On first start the miner downloads the model (~1.2 GB), so the first launch takes a while
-and needs that much free disk space. `-u` takes a `vela1…` address.
-
-```bash
-# pool.ariabrain.com
-./nekominer -a vela -o http://159.69.194.46:3349 -u <ADDRESS>.<WORKER>
-```
-
-<details>
-<summary>VELA ariabrain nekominer</summary>
-
-```json
-{
-  "name": "VELA ariabrain nekominer",
-  "items": [{
-    "coin": "VELA",
-    "miner": "custom",
-    "miner_config": {
-      "url": "http://159.69.194.46:3349",
-      "miner": "nekominer-hiveos",
-      "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
-      "user_config": "-a vela"
     }
   }]
 }
@@ -628,7 +495,7 @@ On every pool the worker goes after the address, `<ADDRESS>.<WORKER>`
       "url": "btxv4.ninjaraider.com:44950",
       "miner": "nekominer-hiveos",
       "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a btxv4"
     }
   }]
@@ -649,7 +516,7 @@ On every pool the worker goes after the address, `<ADDRESS>.<WORKER>`
       "url": "btx-pool.com:3334",
       "miner": "nekominer-hiveos",
       "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a btxv4"
     }
   }]
@@ -670,7 +537,7 @@ On every pool the worker goes after the address, `<ADDRESS>.<WORKER>`
       "url": "btx.diffpool.xyz:3333",
       "miner": "nekominer-hiveos",
       "template": "%WAL%.%WORKER_NAME%",
-      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-hiveos-0.21.0.tar.gz",
+      "install_url": "https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-hiveos-0.23.9.tar.gz",
       "user_config": "-a btxv4"
     }
   }]
@@ -682,4 +549,4 @@ On every pool the worker goes after the address, `<ADDRESS>.<WORKER>`
 
 See [Releases](../../releases).
 
-- **os.dog package:** [`nekominer-osdog-0.21.0.tar.gz`](https://github.com/nr800/nekominer/releases/download/v0.21.0/nekominer-osdog-0.21.0.tar.gz)
+- **os.dog package:** [`nekominer-osdog-0.23.9.tar.gz`](https://github.com/nr800/nekominer/releases/download/v0.23.9/nekominer-osdog-0.23.9.tar.gz)
